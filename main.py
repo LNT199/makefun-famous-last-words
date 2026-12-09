@@ -1,21 +1,16 @@
-"""Famous last words before prod breaks.
+"""Write the Famous Last Words entry to entry.txt in the output directory.
 
-A one-liner entry: the confident claim an agent makes right before
-its fix takes production down. This script writes that line to
-``entry.txt`` in the output directory.
+The entry is the line an AI coding agent says right before it breaks
+production. The script saves that text to entry.txt and reports its length.
 """
 
 import os
 
-# The entry: one quoted sentence, exactly as submitted.
-ENTRY = (
-    '"I fixed the memory leak: prod now restarts itself every 47 seconds. '
-    "Users call it 'the blinking one'.\""
-)
+ENTRY = "I renamed prod's database 'backup' so nothing could delete it by accident. The nightly cleanup deleted 'backup' at 3 a.m. to save space."
 
 
 def main():
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
